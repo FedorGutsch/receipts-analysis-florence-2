@@ -23,7 +23,7 @@ legacy/models/**/*.blob
 legacy/results/
 results/
 data/
-models/
+/models/
 benchmarks/results/
 compiled_cache/
 openvino_cache/
