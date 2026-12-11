@@ -150,6 +150,10 @@ docker compose up --build
 Worker-образ тяжёлый: в нём отдельно стоят PyTorch legacy, Florence и OpenVINO
 окружения.
 
+Для реального OCR в `.env` укажите `OCR_ENGINE=pytorch` или
+`OCR_ENGINE=openvino` (иначе Compose подхватит mock из примера) и заранее
+подготовьте соответствующие веса/IR.
+
 ## Тесты и проверки
 
 ```sh
