@@ -22,6 +22,8 @@ legacy/models/**/*.blob
 # Runtime artifacts
 legacy/results/
 results/
+data/
+models/
 benchmarks/results/
 compiled_cache/
 openvino_cache/

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ receipt.original_filename }} · Receipts Analysis{% endblock %}
+{% block head %}
+{% if receipt.status.value in ['queued', 'processing'] %}
+<meta http-equiv="refresh" content="4">
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <h1>{{ receipt.original_filename }}</h1>
+    <p class="muted mono">{{ receipt.id }}</p>
+  </div>
+  <div class="actions">
+    <a class="button ghost" href="/">К списку</a>
+    {% if receipt.status.value == 'completed' %}
+    <a class="button ghost" href="/receipts/{{ receipt.id }}/export.json">Скачать JSON</a>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card status-card">
+  <div>
+    <span class="badge status-{{ receipt.status.value }}">{{ receipt.status.value }}</span>
+    {% if job %}<span class="muted">job {{ job.id[:8] }} · attempts {{ job.attempts }}</span>{% endif %}
+  </div>
+  <div class="muted">
+    {{ receipt.engine }} / {{ receipt.precision }} / {{ receipt.resize_policy }}
+  </div>
+  {% if receipt.error %}
+    <pre class="error-box">{{ receipt.error }}</pre>
+  {% endif %}
+  {% if receipt.status.value in ['queued', 'processing'] %}
+    <p class="muted">Страница обновится автоматически. OCR может занять несколько секунд.</p>
+  {% endif %}
+</section>
+
+<div class="detail-grid">
+  <section class="card">
+    <h2>Изображение</h2>
+    <a href="/receipts/{{ receipt.id }}/artifact/original" target="_blank" rel="noreferrer">
+      <img class="receipt-image" src="/receipts/{{ receipt.id }}/artifact/original" alt="Чек">
+    </a>
+    {% if artifacts %}
+    <div class="artifact-row">
+      {% for artifact in artifacts %}
+      <a class="button ghost" href="{{ artifact.url }}" target="_blank" rel="noreferrer">{{ artifact.kind }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Данные</h2>
+    {% if receipt.status.value == 'completed' %}
+    <form method="post" action="/receipts/{{ receipt.id }}" id="receipt-form">
+      <input type="hidden" name="version" value="{{ receipt.version }}">
+      <div class="table-wrap">
+        <table class="edit-table">
+          <thead>
+            <tr>
+              <th>Название</th>
+              <th class="num">Кол-во</th>
+              <th class="num">Цена</th>
+              <th class="num">Сумма</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-body">
+            {% for item in receipt.data.items %}
+            <tr>
+              <td><input name="item_name" value="{{ item.name }}" autocomplete="off"></td>
+              <td><input class="num" name="item_qty" type="number" step="0.001" value="{{ item.qty if item.qty is not none else '' }}"></td>
+              <td><input class="num money-input" name="item_unit_price" type="number" step="0.001" value="{{ item.unit_price.amount if item.unit_price else '' }}"></td>
+              <td><input class="num money-input" name="item_amount" type="number" step="0.001" value="{{ item.amount.amount if item.amount else '' }}"></td>
+              <td><button type="button" class="icon-button remove-row" title="Удалить">×</button></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="button ghost" id="add-row">+ Позиция</button>
+        <span class="muted">Сумма позиций: <strong id="item-sum">0</strong></span>
+      </div>
+
+      <div class="totals-grid">
+        <label>Subtotal <input class="money-input" name="subtotal" type="number" step="0.001" value="{{ receipt.data.subtotal.amount if receipt.data.subtotal else '' }}"></label>
+        <label>Tax <input class="money-input" name="tax" type="number" step="0.001" value="{{ receipt.data.tax.amount if receipt.data.tax else '' }}"></label>
+        <label>Total <input class="money-input" name="total" type="number" step="0.001" value="{{ receipt.data.total.amount if receipt.data.total else '' }}"></label>
+      </div>
+      <div class="totals-grid">
+        <label>Cash <input class="money-input" name="payment_cash" type="number" step="0.001" value="{{ receipt.data.payment.cash.amount if receipt.data.payment.cash else '' }}"></label>
+        <label>Change <input class="money-input" name="payment_change" type="number" step="0.001" value="{{ receipt.data.payment.change.amount if receipt.data.payment.change else '' }}"></label>
+        <label>Card <input class="money-input" name="payment_card" type="number" step="0.001" value="{{ receipt.data.payment.card.amount if receipt.data.payment.card else '' }}"></label>
+      </div>
+      <div class="row-actions">
+        <button class="primary" type="submit">Сохранить</button>
+        <span class="muted">Версия {{ receipt.version }}</span>
+      </div>
+    </form>
+
+    <template id="item-row-template">
+      <tr>
+        <td><input name="item_name" value="" autocomplete="off"></td>
+        <td><input class="num" name="item_qty" type="number" step="0.001" value=""></td>
+        <td><input class="num money-input" name="item_unit_price" type="number" step="0.001" value=""></td>
+        <td><input class="num money-input" name="item_amount" type="number" step="0.001" value=""></td>
+        <td><button type="button" class="icon-button remove-row" title="Удалить">×</button></td>
+      </tr>
+    </template>
+    {% else %}
+      <p class="empty">Данные появятся после завершения OCR.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

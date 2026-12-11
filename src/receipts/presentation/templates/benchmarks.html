@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Бенчмарки · Receipts Analysis{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <h1>Бенчмарки</h1>
+    <p>Задержка, RAM и точность по профилям и политикам resize.</p>
+  </div>
+</div>
+
+{% if not runs %}
+<section class="card">
+  <p class="empty">Пока нет прогонов. Запустите <code>make benchmark</code>.</p>
+</section>
+{% endif %}
+
+{% for run in runs %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>{{ run.id }}</h2>
+      <p class="muted">
+        {{ run.platform }} / {{ run.arch }} · {{ run.purpose }} · {{ run.dataset }}
+        · {{ run.created_at }}
+      </p>
+    </div>
+    <span class="badge status-{{ 'completed' if run.status == 'completed' else 'failed' }}">{{ run.status }}</span>
+  </div>
+  {% if run.purpose == 'dev-smoke' %}
+  <div class="flash warning">ARM/dev-прогон: только smoke, не для финальных выводов.</div>
+  {% endif %}
+  {% if run.metrics %}
+  <div class="metrics-grid">
+    {% for key, value in run.metrics.items() %}
+      <div class="metric"><span>{{ key }}</span><strong>{{ value }}</strong></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if run.artifacts.plot_urls %}
+  <div class="plots">
+    {% for url in run.artifacts.plot_urls %}
+      <a href="{{ url }}" target="_blank" rel="noreferrer"><img src="{{ url }}" alt="benchmark plot"></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if run.artifacts.report %}
+  <a class="button ghost" href="/benchmarks/{{ run.id }}/artifact/{{ run.artifacts.report }}" target="_blank" rel="noreferrer">HTML-отчёт</a>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

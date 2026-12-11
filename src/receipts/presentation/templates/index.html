@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Чеки · Receipts Analysis{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Разбор чеков</h1>
+    <p>Загрузите фото чека. OCR выполняется в отдельном worker-процессе, редактирование — в таблице.</p>
+  </div>
+  <div class="hero-note">
+    <strong>Текущий движок:</strong> {{ settings.ocr_engine }} / {{ settings.ocr_precision }}
+    <br>
+    <strong>Политика resize:</strong> {{ settings.resize_policy }}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Новый чек</h2>
+  <form class="upload-form" action="/receipts" method="post" enctype="multipart/form-data">
+    <label class="file-drop">
+      <span>Фото чека</span>
+      <input type="file" name="file" accept="image/*" required>
+    </label>
+    <div class="grid-3">
+      <label>
+        Движок
+        <select name="engine">
+          <option value="mock" {% if settings.ocr_engine == 'mock' %}selected{% endif %}>mock (без модели)</option>
+          <option value="pytorch" {% if settings.ocr_engine == 'pytorch' %}selected{% endif %}>PyTorch legacy</option>
+          <option value="openvino" {% if settings.ocr_engine == 'openvino' %}selected{% endif %}>OpenVINO</option>
+        </select>
+      </label>
+      <label>
+        Точность
+        <select name="precision">
+          <option value="fp32">fp32</option>
+          <option value="fp16">fp16</option>
+          <option value="int8">int8</option>
+          <option value="int4">int4</option>
+        </select>
+      </label>
+      <label>
+        Resize
+        <select name="resize_policy">
+          <option value="adaptive" {% if settings.resize_policy == 'adaptive' %}selected{% endif %}>adaptive</option>
+          <option value="fixed" {% if settings.resize_policy == 'fixed' %}selected{% endif %}>fixed</option>
+        </select>
+      </label>
+    </div>
+    <button class="primary" type="submit">Загрузить и распознать</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Последние чеки</h2>
+    <span class="muted">{{ receipts|length }} шт.</span>
+  </div>
+  {% if receipts %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Файл</th>
+          <th>Статус</th>
+          <th>Профиль</th>
+          <th>Создан</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for receipt in receipts %}
+        <tr>
+          <td>
+            <a href="/receipts/{{ receipt.id }}">{{ receipt.original_filename }}</a>
+            <div class="muted mono">{{ receipt.id[:8] }}</div>
+          </td>
+          <td><span class="badge status-{{ receipt.status.value }}">{{ receipt.status.value }}</span></td>
+          <td class="mono">{{ receipt.engine }} / {{ receipt.precision }} / {{ receipt.resize_policy }}</td>
+          <td class="muted">{{ receipt.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td><a class="button ghost" href="/receipts/{{ receipt.id }}">Открыть</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty">Пока нет чеков. Загрузите первый файл выше.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Receipts Analysis{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Receipts<span>Analysis</span></a>
+    <nav>
+      <a href="/">Чеки</a>
+      <a href="/benchmarks">Бенчмарки</a>
+      <a href="/health">Health</a>
+    </nav>
+  </header>
+  <main class="shell">
+    {% if message %}
+      <div class="flash">{{ message }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <span>Florence-2 · CPU-only · Jinja2</span>
+    <span>{{ settings.storage_backend }} / {{ settings.ocr_engine }}</span>
+  </footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
