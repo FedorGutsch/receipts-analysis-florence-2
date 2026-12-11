@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ошибка {{ status_code }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Ошибка {{ status_code }}</h1>
+  <p>{{ message }}</p>
+  <a class="button primary" href="/">На главную</a>
+</section>
+{% endblock %}
