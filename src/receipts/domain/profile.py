@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-SUPPORTED_ENGINES = ("mock", "pytorch", "openvino")
+SUPPORTED_ENGINES = ("pytorch", "openvino")
 SUPPORTED_PRECISIONS = ("fp32", "fp16", "int8", "int4")
 SUPPORTED_RESIZE_POLICIES = ("fixed", "adaptive")
 
 
 @dataclass(frozen=True, slots=True)
 class InferenceProfile:
-    engine: str = "mock"
+    engine: str = "pytorch"
     precision: str = "fp32"
     resize_policy: str = "adaptive"
 
@@ -23,12 +23,9 @@ class InferenceProfile:
 
     @property
     def key(self) -> str:
-        engine = "pytorch" if self.engine == "pytorch" else self.engine
         if self.engine == "openvino":
             return f"ov-{self.precision}"
-        if self.engine == "pytorch":
-            return "pytorch-fp32"
-        return engine
+        return "pytorch-fp32"
 
     def as_dict(self) -> dict[str, str]:
         return {

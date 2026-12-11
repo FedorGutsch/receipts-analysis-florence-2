@@ -9,7 +9,7 @@ from pathlib import Path
 from receipts.config import BASE_DIR, Settings
 from receipts.domain.errors import OcrError
 from receipts.domain.ports import OcrRequest, OcrResult
-from receipts.infrastructure.ocr.resize import legacy_profile_for, prepare_image
+from receipts.infrastructure.ocr.resize import legacy_profile_for
 
 
 def _resolve(path: Path) -> Path:
@@ -35,8 +35,6 @@ class LegacyPyTorchEngine:
                 f"Florence Python not found at {self.florence_python}. Run `cd legacy && bash setup.sh`."
             )
         request.output_dir.mkdir(parents=True, exist_ok=True)
-        working = request.output_dir / "input.png"
-        decision = prepare_image(request.image_path, working, request.profile.resize_policy)
         profile = legacy_profile_for(request.profile.resize_policy)
         started = time.perf_counter()
         env = os.environ.copy()
@@ -45,7 +43,7 @@ class LegacyPyTorchEngine:
             str(self.python),
             str(self.script),
             "--image",
-            str(working),
+            str(request.image_path),
             "--profile",
             profile,
             "--output-dir",
@@ -86,6 +84,6 @@ class LegacyPyTorchEngine:
             timings={**(data.get("timings") or {}), "wall_s": elapsed},
             engine="pytorch",
             precision="fp32",
-            resize=decision.as_dict(),
+            resize={"policy": request.profile.resize_policy, "passthrough": True},
             raw=data,
         )

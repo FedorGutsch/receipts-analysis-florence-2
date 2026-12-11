@@ -71,4 +71,5 @@ def health() -> dict:
         "database": settings.database_url.split("://", 1)[0],
         "storage": settings.storage_backend,
         "ocr_engine": settings.ocr_engine,
+        "queue_mode": "eager" if settings.celery_task_always_eager else "rabbitmq",
     }

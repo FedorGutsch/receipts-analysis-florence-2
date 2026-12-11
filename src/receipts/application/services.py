@@ -13,7 +13,7 @@ from receipts.domain.job import ProcessingJob
 from receipts.domain.ports import (
     JobRepository,
     ObjectStorage,
-    OcrEngine,
+    OcrEngineResolver,
     OcrRequest,
     ReceiptRepository,
     TaskQueue,
@@ -82,8 +82,12 @@ class SubmitReceipt:
         try:
             task_id = self.queue.enqueue(receipt_id, job_id, profile.key)
             if task_id:
-                job.celery_task_id = task_id
-                self.jobs.save(job)
+                # In eager mode the task may already have completed and
+                # updated the job in another session. Re-read before saving
+                # the task id so we do not overwrite status/attempts.
+                stored_job = self.jobs.find_by_receipt(receipt_id) or job
+                stored_job.celery_task_id = task_id
+                self.jobs.save(stored_job)
                 self.jobs.commit()
         except Exception as exc:
             logger.exception("Could not enqueue receipt %s", receipt_id)
@@ -103,13 +107,13 @@ class ProcessReceipt:
         receipts: ReceiptRepository,
         jobs: JobRepository,
         storage: ObjectStorage,
-        engine: OcrEngine,
+        engine_resolver: OcrEngineResolver,
     ):
         self.settings = settings
         self.receipts = receipts
         self.jobs = jobs
         self.storage = storage
-        self.engine = engine
+        self.engine_resolver = engine_resolver
 
     def execute(self, receipt_id: str, job_id: str) -> None:
         receipt = self.receipts.get(receipt_id)
@@ -141,7 +145,8 @@ class ProcessReceipt:
                     precision=receipt.precision,
                     resize_policy=receipt.resize_policy,
                 )
-                result = self.engine.process(
+                engine = self.engine_resolver.resolve(receipt.engine)
+                result = engine.process(
                     OcrRequest(
                         image_path=source,
                         output_dir=output_dir,
@@ -149,6 +154,10 @@ class ProcessReceipt:
                         max_new_tokens=self.settings.max_new_tokens,
                     )
                 )
+                if result.engine != receipt.engine:
+                    raise OcrError(
+                        f"OCR engine mismatch: receipt={receipt.engine}, result={result.engine}"
+                    )
                 data = ReceiptData.from_payload(result.payload)
                 artifacts = self._upload_artifacts(receipt_id, result, output_dir)
                 receipt.complete(data, result.payload, artifacts)

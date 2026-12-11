@@ -33,9 +33,9 @@ class Settings(BaseSettings):
     minio_bucket_artifacts: str = "receipt-artifacts"
 
     celery_broker_url: str = "amqp://guest:guest@localhost:5672//"
-    celery_task_always_eager: bool = True
+    celery_task_always_eager: bool = False
 
-    ocr_engine: Literal["mock", "pytorch", "openvino"] = "mock"
+    ocr_engine: Literal["pytorch", "openvino"] = "pytorch"
     ocr_precision: str = "fp32"
     resize_policy: Literal["fixed", "adaptive"] = "adaptive"
     max_new_tokens: int = 384

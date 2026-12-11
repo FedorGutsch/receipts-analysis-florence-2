@@ -1,6 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Чеки · Receipts Analysis{% endblock %}
+{% block head %}
+{% if auto_refresh %}<meta http-equiv="refresh" content="5">{% endif %}
+{% endblock %}
 {% block content %}
+{% if error %}
+<div class="flash error">
+  <strong>Не удалось отправить чек в очередь.</strong>
+  <div>{{ error }}</div>
+</div>
+{% endif %}
+
+{% if message %}
+<div class="flash success">
+  <strong>{{ message }}</strong>
+  {% if job_id %}<span class="muted mono">job {{ job_id[:8] }}</span>{% endif %}
+  {% if task_id %}<span class="muted mono">task {{ task_id[:8] }}</span>{% endif %}
+  {% if highlight_id %}
+  <a class="button ghost" href="/receipts/{{ highlight_id }}">Открыть чек</a>
+  {% endif %}
+</div>
+{% endif %}
+
 <section class="hero">
   <div>
     <h1>Разбор чеков</h1>
@@ -24,7 +45,6 @@
       <label>
         Движок
         <select name="engine">
-          <option value="mock" {% if settings.ocr_engine == 'mock' %}selected{% endif %}>mock (без модели)</option>
           <option value="pytorch" {% if settings.ocr_engine == 'pytorch' %}selected{% endif %}>PyTorch legacy</option>
           <option value="openvino" {% if settings.ocr_engine == 'openvino' %}selected{% endif %}>OpenVINO</option>
         </select>
@@ -69,7 +89,7 @@
       </thead>
       <tbody>
         {% for receipt in receipts %}
-        <tr>
+        <tr{% if highlight_id and receipt.id == highlight_id %} class="highlight"{% endif %}>
           <td>
             <a href="/receipts/{{ receipt.id }}">{{ receipt.original_filename }}</a>
             <div class="muted mono">{{ receipt.id[:8] }}</div>

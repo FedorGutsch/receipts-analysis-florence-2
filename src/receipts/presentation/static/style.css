@@ -131,8 +131,11 @@ td.num, th.num, input.num { text-align: right; }
 .status-completed { background: #dcefe4; color: #215d41; }
 .status-processing, .status-queued { background: #fff0cd; color: #7d5810; }
 .status-failed { background: #f8dede; color: #8d2626; }
-.flash { background: #e7f2ea; border: 1px solid #c6e0d2; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; }
+.flash { background: #e7f2ea; border: 1px solid #c6e0d2; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .flash.warning { background: #fff2d5; border-color: #f0d69a; color: var(--warning); }
+.flash.error { background: #f9e8e5; border-color: #edc2bb; color: #7c2720; }
+.flash.success { background: #e7f2ea; border-color: #c6e0d2; color: #215d41; }
+tr.highlight { background: #eef7f1; }
 .error-box { background: #f9e8e5; color: #7c2720; padding: 12px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail-grid { display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
 .receipt-image { width: 100%; max-height: 620px; object-fit: contain; border-radius: 10px; background: #f0ede5; }

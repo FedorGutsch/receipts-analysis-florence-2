@@ -1,26 +1,64 @@
 from __future__ import annotations
 
+from urllib.parse import parse_qs, urlparse
+
 
 def _upload(client, sample_image):
     response = client.post(
         "/receipts",
         files={"file": ("0001.jpg", sample_image, "image/jpeg")},
-        data={"engine": "mock", "precision": "fp32", "resize_policy": "adaptive"},
+        data={"engine": "pytorch", "precision": "fp32", "resize_policy": "adaptive"},
         follow_redirects=False,
     )
     assert response.status_code == 303
-    location = response.headers["location"]
-    receipt_id = location.rsplit("/", 1)[-1]
-    return receipt_id
+    parsed = urlparse(response.headers["location"])
+    assert parsed.path == "/"
+    query = parse_qs(parsed.query)
+    assert query["message"] == ["Чек отправлен в очередь"]
+    return query["receipt_id"][0]
 
 
 def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+    assert response.json()["queue_mode"] == "eager"
 
 
-def test_upload_mock_ocr_and_export(client, sample_image):
+def test_upload_returns_to_list_with_queue_alert(client, sample_image):
+    response = client.post(
+        "/receipts",
+        files={"file": ("0001.jpg", sample_image, "image/jpeg")},
+        data={"engine": "pytorch", "precision": "fp32", "resize_policy": "adaptive"},
+        follow_redirects=True,
+    )
+    assert response.status_code == 200
+    assert "Чек отправлен в очередь" in response.text
+    assert "Открыть чек" in response.text
+
+
+def test_enqueue_failure_is_shown_on_list(client, sample_image, monkeypatch):
+    def broken_enqueue(self, *args, **kwargs):
+        raise RuntimeError("broker down")
+
+    monkeypatch.setattr(
+        "receipts.infrastructure.queue.publisher.CeleryTaskQueue.enqueue",
+        broken_enqueue,
+    )
+    response = client.post(
+        "/receipts",
+        files={"file": ("0002.jpg", sample_image, "image/jpeg")},
+        data={"engine": "pytorch", "precision": "fp32", "resize_policy": "adaptive"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
+    parsed = urlparse(response.headers["location"])
+    assert parsed.path == "/"
+    error = parse_qs(parsed.query)["error"][0]
+    assert "Could not enqueue OCR job" in error
+
+
+def test_upload_fake_ocr_and_export(client, sample_image):
     receipt_id = _upload(client, sample_image)
     detail = client.get(f"/receipts/{receipt_id}")
     assert detail.status_code == 200

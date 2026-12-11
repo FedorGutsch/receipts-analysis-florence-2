@@ -13,7 +13,6 @@ from receipts.infrastructure.db.repositories import (
     SqlReceiptRepository,
 )
 from receipts.infrastructure.db.session import get_session_factory
-from receipts.infrastructure.ocr.factory import build_ocr_engine
 from receipts.infrastructure.queue.publisher import CeleryTaskQueue
 from receipts.infrastructure.storage.factory import build_storage
 
@@ -44,7 +43,3 @@ def get_storage(settings: Settings = Depends(get_settings)) -> ObjectStorage:
 
 def get_queue() -> CeleryTaskQueue:
     return CeleryTaskQueue()
-
-
-def get_engine(settings: Settings = Depends(get_settings)):
-    return build_ocr_engine(settings)
