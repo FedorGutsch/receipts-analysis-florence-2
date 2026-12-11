@@ -1,0 +1,42 @@
+# Python environments and caches
+.venv/
+.venv_florence/
+.venv_openvino/
+legacy/.venv/
+legacy/.venv_florence/
+legacy/.venv_openvino/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model weights: 463 MB safetensors are an external artifact.
+legacy/models/**/*.safetensors
+legacy/models/**/*.bin
+legacy/models/**/*.onnx
+legacy/models/**/*.blob
+
+# Runtime artifacts
+legacy/results/
+results/
+benchmarks/results/
+compiled_cache/
+openvino_cache/
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+node_modules/
+
+# OS
+.DS_Store

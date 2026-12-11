@@ -1,0 +1,5 @@
+.venv/
+.venv_florence/
+__pycache__/
+results/
+.DS_Store
