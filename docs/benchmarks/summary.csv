@@ -1,0 +1,11 @@
+profile,resize_policy,status,core_exact_rate,item_f1,latency_p50_s,latency_p95_s,peak_rss_mb,model_size_mb
+pytorch-fp32,fixed,completed,0.9,0.9,13.233,32.386,1998.2,441.8
+pytorch-fp32,adaptive,completed,0.4,0.7166666666666667,15.119,26.421,1900.9,441.8
+ov-fp32,fixed,completed,0.5,0.6633333333333333,9.765,15.243,2901.1,1033.0
+ov-fp32,adaptive,completed,0.4,0.7166666666666667,12.952,21.2,2888.0,1033.0
+ov-fp16,fixed,completed,0.5,0.6633333333333333,8.335,12.976,1880.9,516.5
+ov-fp16,adaptive,completed,0.4,0.7166666666666667,11.84,20.496,1911.3,516.5
+ov-int8,fixed,completed,0.4,0.6157142857142858,11.135,16.734,2125.3,260.2
+ov-int8,adaptive,completed,0.4,0.63,13.966,23.348,1997.5,260.2
+ov-int4,fixed,completed,0.4,0.7071428571428571,10.821,16.116,2149.1,193.9
+ov-int4,adaptive,completed,0.5,0.79,15.556,22.91,2076.6,193.9
