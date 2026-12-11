@@ -8,7 +8,6 @@ from pathlib import Path
 from receipts.config import BASE_DIR, Settings
 from receipts.domain.errors import OcrError
 from receipts.domain.ports import OcrRequest, OcrResult
-from receipts.infrastructure.ocr.resize import prepare_image
 
 
 def _resolve(path: Path) -> Path:
@@ -31,14 +30,12 @@ class OpenVINOEngine:
         if not (self.model_dir / "encoder.xml").is_file():
             raise OcrError(f"OpenVINO IR not found at {self.model_dir}. Run `make models` first.")
         request.output_dir.mkdir(parents=True, exist_ok=True)
-        working = request.output_dir / "input.png"
-        decision = prepare_image(request.image_path, working, request.profile.resize_policy)
         started = time.perf_counter()
         command = [
             str(self.python),
             str(self.script),
             "--image",
-            str(working),
+            str(request.image_path),
             "--output-dir",
             str(request.output_dir),
             "--model-dir",
@@ -82,6 +79,6 @@ class OpenVINOEngine:
             timings={**(data.get("timings") or {}), "wall_s": elapsed},
             engine="openvino",
             precision=request.profile.precision,
-            resize=decision.as_dict(),
+            resize={"policy": request.profile.resize_policy, "passthrough": True},
             raw=data,
         )

@@ -23,7 +23,7 @@ def test_receipt_edit_increments_version_and_rejects_stale_write():
         sha256="x",
         status=ReceiptStatus.COMPLETED,
         data=ReceiptData(items=(ReceiptItem(name="A", amount=Money(Decimal("10"))),)),
-        engine="mock",
+        engine="pytorch",
         precision="fp32",
         resize_policy="adaptive",
     )
@@ -45,7 +45,7 @@ def test_receipt_completion_requires_processing_state():
         sha256="x",
         status=ReceiptStatus.QUEUED,
         data=ReceiptData(),
-        engine="mock",
+        engine="pytorch",
         precision="fp32",
         resize_policy="adaptive",
     )

@@ -14,27 +14,43 @@ Production-обвязка вокруг CPU-only пайплайна распоз�
 - `scripts/benchmark.py` — latency / RAM / accuracy и Pareto-графики.
 - `docker-compose.yml` — web, worker, Postgres, MinIO, RabbitMQ, миграции.
 
-## Быстрый старт (mock OCR, без модели)
+## Быстрый старт (PyTorch OCR)
 
-Нужны Python 3.12 и `uv`.
+Нужны Python 3.12 и `uv`. Mock-движка больше нет: приложение всегда запускает
+реальный PyTorch или OpenVINO adapter.
 
 ```sh
+cd legacy
+bash setup.sh
+cd ..
+
 cp .env.example .env
 uv sync --frozen --extra dev
 uv run alembic upgrade head
+
+# RabbitMQ для локальной очереди (host-порты 5673/15673)
+docker compose up -d rabbitmq
+
+# terminal 1: worker
+uv run celery -A receipts.infrastructure.queue.celery_app.celery_app \
+  worker -Q ocr -c 1 --pool=solo -l INFO
+
+# terminal 2: web
 uv run uvicorn receipts.presentation.web.app:app --reload
 ```
 
-Откройте <http://127.0.0.1:8000>. По умолчанию `OCR_ENGINE=mock`, поэтому
-можно проверить загрузку, таблицу редактирования и JSON-экспорт без весов.
+Откройте <http://127.0.0.1:8000>. По умолчанию `OCR_ENGINE=pytorch`,
+`RESIZE_POLICY=adaptive`, `CELERY_TASK_ALWAYS_EAGER=false`. После загрузки
+пользователь возвращается на список чеков с alert «Чек отправлен в очередь»,
+а worker забирает задачу из RabbitMQ.
 
-В `.env` можно включить реальный движок:
+Для тестового запуска без RabbitMQ можно временно поставить
+`CELERY_TASK_ALWAYS_EAGER=true` в `.env`.
 
-```dotenv
-OCR_ENGINE=pytorch
-OCR_PRECISION=fp32
-RESIZE_POLICY=adaptive
-```
+`OCR_ENGINE` — это только значение по умолчанию для формы. Движок выбирается
+на каждый чек и сохраняется в `receipt.engine`; worker использует именно его.
+Если venv/веса не готовы, job завершится ошибкой, а не подменится фейковыми
+данными.
 
 ## Legacy PyTorch OCR
 
@@ -116,7 +132,7 @@ INT4 — weight-only; фактические прецизионности по �
 ```sh
 # ARM smoke (не финальные выводы)
 uv run python scripts/benchmark.py \
-  --profiles mock,pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4 \
+  --profiles pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4 \
   --resize-policies fixed,adaptive \
   --save-db
 
@@ -145,14 +161,13 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Сервисы: `web` (8000), `worker`, `postgres`, `rabbitmq` (15672), `minio`
+Сервисы: `web` (8000), `worker`, `postgres`, `rabbitmq` (5673/15673), `minio`
 (9000/9001). Модельные веса монтируются из `legacy/models` и `models`.
 Worker-образ тяжёлый: в нём отдельно стоят PyTorch legacy, Florence и OpenVINO
 окружения.
 
-Для реального OCR в `.env` укажите `OCR_ENGINE=pytorch` или
-`OCR_ENGINE=openvino` (иначе Compose подхватит mock из примера) и заранее
-подготовьте соответствующие веса/IR.
+Для OCR в `.env` укажите `OCR_ENGINE=pytorch` или `OCR_ENGINE=openvino` и
+заранее подготовьте соответствующие веса/IR.
 
 ## Тесты и проверки
 

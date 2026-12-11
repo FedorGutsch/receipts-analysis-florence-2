@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse, RedirectResponse, Response
@@ -14,9 +14,9 @@ from receipts.application.services import (
     UpdateReceipt,
 )
 from receipts.config import Settings, get_settings
-from receipts.domain.errors import NotFoundError, ValidationError
+from receipts.domain.errors import NotFoundError, OcrError, ValidationError
 from receipts.domain.profile import InferenceProfile
-from receipts.domain.receipt import ReceiptData
+from receipts.domain.receipt import ReceiptData, ReceiptStatus
 from receipts.infrastructure.db.repositories import (
     SqlBenchmarkRepository,
     SqlJobRepository,
@@ -39,7 +39,7 @@ def _profile(engine: str, precision: str, resize_policy: str) -> InferenceProfil
         precision = "fp32"
     try:
         return InferenceProfile(
-            engine=engine or "mock",
+            engine=engine or "pytorch",
             precision=precision or "fp32",
             resize_policy=resize_policy or "adaptive",
         )
@@ -54,10 +54,23 @@ def index(
     settings: Settings = Depends(get_settings),
 ):
     items = ListReceipts(receipts).execute(limit=50)
+    query = request.query_params
+    active = any(
+        receipt.status in {ReceiptStatus.QUEUED, ReceiptStatus.PROCESSING} for receipt in items
+    )
     return _templates(request).TemplateResponse(
         request,
         "index.html",
-        {"receipts": items, "settings": settings, "message": request.query_params.get("message")},
+        {
+            "receipts": items,
+            "settings": settings,
+            "message": query.get("message"),
+            "error": query.get("error"),
+            "highlight_id": query.get("receipt_id"),
+            "job_id": query.get("job_id"),
+            "task_id": query.get("task_id"),
+            "auto_refresh": active,
+        },
     )
 
 
@@ -65,17 +78,17 @@ def index(
 async def create_receipt(
     request: Request,
     file: UploadFile = File(...),
-    engine: str = Form("mock"),
+    engine: str = Form("pytorch"),
     precision: str = Form("fp32"),
     resize_policy: str = Form("adaptive"),
     receipts: SqlReceiptRepository = Depends(get_receipts),
     jobs: SqlJobRepository = Depends(get_jobs),
     settings: Settings = Depends(get_settings),
 ):
-    profile = _profile(engine, precision, resize_policy)
-    content = await file.read()
     try:
-        receipt_id, _ = SubmitReceipt(
+        profile = _profile(engine, precision, resize_policy)
+        content = await file.read()
+        receipt_id, job_id = SubmitReceipt(
             settings,
             receipts,
             jobs,
@@ -87,9 +100,18 @@ async def create_receipt(
             content_type=file.content_type or "application/octet-stream",
             profile=profile,
         )
-    except ValidationError as exc:
-        return RedirectResponse(url=f"/?message={quote(str(exc))}", status_code=303)
-    return RedirectResponse(url=f"/receipts/{receipt_id}", status_code=303)
+    except (ValidationError, OcrError) as exc:
+        return RedirectResponse(url=f"/?{urlencode({'error': str(exc)})}", status_code=303)
+
+    job = jobs.find_by_receipt(receipt_id)
+    params = {
+        "message": "Чек отправлен в очередь",
+        "receipt_id": receipt_id,
+        "job_id": job_id,
+    }
+    if job is not None and job.celery_task_id:
+        params["task_id"] = job.celery_task_id
+    return RedirectResponse(url=f"/?{urlencode(params)}", status_code=303)
 
 
 @router.get("/receipts/{receipt_id}")

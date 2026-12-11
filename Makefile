@@ -4,7 +4,7 @@ OPENVINO_PY := .venv_openvino/bin/python
 UV := uv
 
 .PHONY: install dev worker migrate test lint format typecheck check models benchmark plots \
-	docker-up docker-down docker-logs check-no-agent-files
+	rabbitmq docker-up docker-down docker-logs check-no-agent-files
 
 install:
 	$(UV) sync --frozen --extra dev
@@ -41,10 +41,13 @@ models:
 	$(OPENVINO_PY) scripts/quantize_openvino.py --ir-dir models/ov/florence2-base-ft/fp32 --output-dir models/ov/florence2-base-ft/int4 --precision int4
 
 benchmark:
-	$(UV) run python scripts/benchmark.py --profiles mock,pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4 --resize-policies fixed,adaptive
+	$(UV) run python scripts/benchmark.py --profiles pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4 --resize-policies fixed,adaptive
 
 plots:
 	$(UV) run python scripts/benchmark.py --render-only benchmarks/results/latest
+
+rabbitmq:
+	docker compose up -d rabbitmq
 
 docker-up:
 	docker compose up --build -d

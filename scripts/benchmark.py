@@ -31,7 +31,6 @@ from receipts.infrastructure.db.session import session_scope  # noqa: E402
 from receipts.infrastructure.ocr.factory import build_ocr_engine  # noqa: E402
 
 PROFILES = {
-    "mock": InferenceProfile("mock", "fp32", "adaptive"),
     "pytorch-fp32": InferenceProfile("pytorch", "fp32", "adaptive"),
     "ov-fp32": InferenceProfile("openvino", "fp32", "adaptive"),
     "ov-fp16": InferenceProfile("openvino", "fp16", "adaptive"),
@@ -100,8 +99,6 @@ def load_dataset(limit: int | None = None) -> list[dict[str, Any]]:
 
 
 def model_size_mb(profile_key: str, settings) -> float:
-    if profile_key == "mock":
-        return 0.0
     if profile_key == "pytorch-fp32":
         path = (
             BASE_DIR
@@ -121,8 +118,6 @@ def model_size_mb(profile_key: str, settings) -> float:
 
 
 def engine_available(profile_key: str, settings) -> tuple[bool, str | None]:
-    if profile_key == "mock":
-        return True, None
     if profile_key == "pytorch-fp32":
         if not settings.legacy_python.is_file():
             return False, f"missing {settings.legacy_python}"
@@ -314,7 +309,7 @@ def save_run_to_db(metrics: dict[str, Any], run_dir: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profiles", default="mock,pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4")
+    parser.add_argument("--profiles", default="pytorch-fp32,ov-fp32,ov-fp16,ov-int8,ov-int4")
     parser.add_argument("--resize-policies", default="fixed,adaptive")
     parser.add_argument("--dataset", default="legacy/cord/test (10 images)")
     parser.add_argument("--repeats", type=int, default=1)

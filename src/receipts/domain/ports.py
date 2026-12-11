@@ -22,7 +22,7 @@ class OcrResult:
     payload: dict[str, Any]
     artifacts: dict[str, str] = field(default_factory=dict)
     timings: dict[str, float] = field(default_factory=dict)
-    engine: str = "mock"
+    engine: str = "pytorch"
     precision: str = "fp32"
     resize: dict[str, Any] = field(default_factory=dict)
     raw: dict[str, Any] = field(default_factory=dict)
@@ -31,6 +31,11 @@ class OcrResult:
 @runtime_checkable
 class OcrEngine(Protocol):
     def process(self, request: OcrRequest) -> OcrResult: ...
+
+
+@runtime_checkable
+class OcrEngineResolver(Protocol):
+    def resolve(self, engine: str) -> OcrEngine: ...
 
 
 @runtime_checkable
