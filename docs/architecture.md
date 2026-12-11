@@ -53,7 +53,8 @@ production uses PostgreSQL.
 ## Web routes
 
 - `GET /` — upload form and receipt list.
-- `POST /receipts` — upload and enqueue OCR.
+- `POST /receipts` — upload and enqueue OCR, then redirect to the receipt list
+  with a queue alert (no automatic jump to the detail page).
 - `GET /receipts/{id}` — receipt detail and editable table.
 - `POST /receipts/{id}` — save table edits with optimistic locking.
 - `GET /receipts/{id}/export.json` — download edited receipt as JSON.

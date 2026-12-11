@@ -1,10 +1,10 @@
 {
-  "run_id": "20261211-085226-darwin-arm64",
+  "run_id": "20261211-120442-darwin-arm64",
   "platform": "Darwin 24.6.0",
   "arch": "arm64",
   "purpose": "dev-smoke",
   "dataset": "legacy/cord/test (10 images)",
-  "created_at": "2026-12-11T09:15:28.331539+00:00",
+  "created_at": "2026-12-11T12:28:24.343759+00:00",
   "environment": {
     "python": "3.13.13",
     "cpu": "arm",
@@ -13,7 +13,7 @@
   "summary": {
     "profiles": 10,
     "best_core_exact": 0.9,
-    "best_latency_s": 8.335,
+    "best_latency_s": 9.683,
     "note": "10 CORD images are a pilot; use a larger labeled set for final conclusions."
   },
   "rows": [
@@ -32,10 +32,10 @@
         "core_exact_rate": 0.9,
         "total_acc": 1.0,
         "payment_acc": 1.0,
-        "latency_p50_s": 13.233,
-        "latency_p95_s": 32.386,
-        "latency_mean_s": 15.104,
-        "peak_rss_mb": 1998.2,
+        "latency_p50_s": 13.695,
+        "latency_p95_s": 33.805,
+        "latency_mean_s": 15.567,
+        "peak_rss_mb": 1987.7,
         "model_size_mb": 441.8
       },
       "error": null,
@@ -43,7 +43,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 12.628697916981764,
+          "latency_s": 13.694770500063896,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -79,7 +79,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 11.725571834016591,
+          "latency_s": 12.40797408297658,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -127,7 +127,7 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 13.233350959024392,
+          "latency_s": 13.81778954109177,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -169,7 +169,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 14.13656687492039,
+          "latency_s": 13.657242541899905,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -205,7 +205,7 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 16.59882895904593,
+          "latency_s": 16.132806458044797,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -253,7 +253,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 32.38625354191754,
+          "latency_s": 33.80479487509001,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -289,7 +289,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 15.337530333083123,
+          "latency_s": 16.858393000089563,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -337,7 +337,7 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 10.604241334018297,
+          "latency_s": 11.32495099992957,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -379,7 +379,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 13.426967125036754,
+          "latency_s": 14.039097583037801,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -427,7 +427,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 10.96368225000333,
+          "latency_s": 9.936689040972851,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -470,17 +470,17 @@
         "n": 10,
         "json_valid_rate": 1.0,
         "schema_rate": 1.0,
-        "item_f1": 0.7166666666666667,
-        "item_field_acc": 0.8707142857142858,
-        "scalar_acc": 0.825,
-        "core_exact_count": 4,
-        "core_exact_rate": 0.4,
-        "total_acc": 0.9,
-        "payment_acc": 0.8,
-        "latency_p50_s": 15.119,
-        "latency_p95_s": 26.421,
-        "latency_mean_s": 17.433,
-        "peak_rss_mb": 1900.9,
+        "item_f1": 0.7333333333333333,
+        "item_field_acc": 0.8429365079365079,
+        "scalar_acc": 0.9,
+        "core_exact_count": 6,
+        "core_exact_rate": 0.6,
+        "total_acc": 0.8,
+        "payment_acc": 0.9,
+        "latency_p50_s": 13.376,
+        "latency_p95_s": 20.204,
+        "latency_mean_s": 14.966,
+        "peak_rss_mb": 2061.2,
         "model_size_mb": 441.8
       },
       "error": null,
@@ -488,25 +488,25 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 19.039763125008903,
+          "latency_s": 17.39561404194683,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 0.0,
             "item_recall": 0.0,
             "item_f1": 0.0,
-            "scalar_acc": 1.0,
+            "scalar_acc": 0.75,
             "item_field_acc": 1.0,
-            "total_ok": true,
+            "total_ok": false,
             "payment_ok": true,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [],
-            "subtotal": 60.0001,
+            "subtotal": 60.0,
             "tax": 5.455,
-            "total": 60.0001,
+            "total": 60000.0,
             "payment": {
               "cash": null,
               "change": null,
@@ -517,7 +517,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 12.550010624923743,
+          "latency_s": 11.791593749891035,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -565,36 +565,36 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 26.42104879207909,
+          "latency_s": 19.880967375007458,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 1.0,
             "item_recall": 1.0,
             "item_f1": 1.0,
-            "scalar_acc": 0.75,
+            "scalar_acc": 1.0,
             "item_field_acc": 0.6,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": false,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "MISMINE MT [L]",
+                "name": "ASMINE MT (L)",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 24000.0
               },
               {
-                "name": "IICONUT JELLY [L)",
+                "name": "EUCONUT JELLY (L )",
                 "qty": null,
                 "unit_price": null,
                 "amount": 4000.0
               }
             ],
-            "subtotal": null,
+            "subtotal": 28000.0,
             "tax": null,
             "total": 28000.0,
             "payment": {
@@ -607,7 +607,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 15.118667333037592,
+          "latency_s": 12.182788208010606,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -643,27 +643,27 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 14.593192165950313,
+          "latency_s": 13.375512875034474,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 1.0,
             "item_recall": 1.0,
             "item_f1": 1.0,
-            "scalar_acc": 0.5,
-            "item_field_acc": 0.6666666666666666,
+            "scalar_acc": 1.0,
+            "item_field_acc": 0.5555555555555556,
             "total_ok": true,
-            "payment_ok": false,
-            "core_exact": false,
+            "payment_ok": true,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "ice BLACKCOFFE",
+                "name": "ICE BLACKCOFFE",
                 "qty": null,
                 "unit_price": null,
-                "amount": 81900.0
+                "amount": 82000.0
               },
               {
                 "name": "AVOCADO COFFEE.",
@@ -672,18 +672,18 @@
                 "amount": 61000.0
               },
               {
-                "name": "CHIKEN KATSU FF",
+                "name": "CHIKEN RATSU FF",
                 "qty": null,
                 "unit_price": null,
                 "amount": 51000.0
               }
             ],
-            "subtotal": 193900.0,
+            "subtotal": 194000.0,
             "tax": null,
-            "total": 174500.0,
+            "total": 174600.0,
             "payment": {
-              "cash": 217300.0,
-              "change": 42800.0,
+              "cash": 200000.0,
+              "change": 25400.0,
               "card": null
             }
           }
@@ -691,7 +691,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 12.657622541999444,
+          "latency_s": 12.594194791978225,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -727,7 +727,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 20.32549158297479,
+          "latency_s": 20.20424908399582,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -735,7 +735,7 @@
             "item_recall": 0.6666666666666666,
             "item_f1": 0.6666666666666666,
             "scalar_acc": 1.0,
-            "item_field_acc": 0.8333333333333334,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": true,
             "core_exact": false,
@@ -744,13 +744,13 @@
           "payload": {
             "items": [
               {
-                "name": "EGG TART",
+                "name": "=GG TART",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 13000.0
               },
               {
-                "name": "SHOCO CUS'ARD PASTRY",
+                "name": "3HOCO CUS'ARD PASTRY",
                 "qty": 2.0,
                 "unit_price": null,
                 "amount": 24300.0
@@ -775,14 +775,14 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 17.71500416705385,
+          "latency_s": 14.210250542033464,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.5,
+            "item_precision": 1.0,
             "item_recall": 0.5,
-            "item_f1": 0.5,
-            "scalar_acc": 0.0,
+            "item_f1": 0.6666666666666666,
+            "scalar_acc": 0.25,
             "item_field_acc": 1.0,
             "total_ok": false,
             "payment_ok": false,
@@ -796,15 +796,9 @@
                 "qty": null,
                 "unit_price": null,
                 "amount": 100000.0
-              },
-              {
-                "name": "ADO CHICKEN BOX",
-                "qty": null,
-                "unit_price": null,
-                "amount": 8909.0
               }
             ],
-            "subtotal": 108909.0,
+            "subtotal": 100903.0,
             "tax": null,
             "total": null,
             "payment": {
@@ -817,7 +811,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 13.10337495803833,
+          "latency_s": 12.567067084019072,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -865,7 +859,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 22.808198167011142,
+          "latency_s": 15.461388500058092,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -915,10 +909,10 @@
         "core_exact_rate": 0.5,
         "total_acc": 0.8,
         "payment_acc": 0.9,
-        "latency_p50_s": 9.765,
-        "latency_p95_s": 15.243,
-        "latency_mean_s": 11.018,
-        "peak_rss_mb": 2901.1,
+        "latency_p50_s": 10.833,
+        "latency_p95_s": 16.832,
+        "latency_mean_s": 11.929,
+        "peak_rss_mb": 2972.4,
         "model_size_mb": 1033.0
       },
       "error": null,
@@ -926,7 +920,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 15.243298499961384,
+          "latency_s": 15.194655833998695,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -955,7 +949,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 8.466341916937381,
+          "latency_s": 8.603505291976035,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1003,7 +997,7 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 13.443088957923464,
+          "latency_s": 13.862945750006475,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1051,7 +1045,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 8.438435000018217,
+          "latency_s": 9.109991999925114,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1087,7 +1081,7 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 14.402498207986355,
+          "latency_s": 16.83216970798094,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1135,7 +1129,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 9.378187416936271,
+          "latency_s": 11.345901708933525,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1171,7 +1165,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 12.170810709008947,
+          "latency_s": 13.095094625023194,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1219,7 +1213,7 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 9.76525366702117,
+          "latency_s": 10.677074582898058,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1261,7 +1255,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 8.894085375010036,
+          "latency_s": 9.73366241704207,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1309,7 +1303,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 9.977493999991566,
+          "latency_s": 10.8325364170596,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1352,17 +1346,17 @@
         "n": 10,
         "json_valid_rate": 1.0,
         "schema_rate": 1.0,
-        "item_f1": 0.7166666666666667,
-        "item_field_acc": 0.8988888888888888,
-        "scalar_acc": 0.825,
-        "core_exact_count": 4,
-        "core_exact_rate": 0.4,
+        "item_f1": 0.8133333333333332,
+        "item_field_acc": 0.8238888888888889,
+        "scalar_acc": 0.8,
+        "core_exact_count": 5,
+        "core_exact_rate": 0.5,
         "total_acc": 0.8,
         "payment_acc": 0.7,
-        "latency_p50_s": 12.952,
-        "latency_p95_s": 21.2,
-        "latency_mean_s": 14.845,
-        "peak_rss_mb": 2888.0,
+        "latency_p50_s": 13.907,
+        "latency_p95_s": 20.242,
+        "latency_mean_s": 15.337,
+        "peak_rss_mb": 2798.4,
         "model_size_mb": 1033.0
       },
       "error": null,
@@ -1370,445 +1364,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 14.69569050008431,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 0.0,
-            "item_recall": 0.0,
-            "item_f1": 0.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [],
-            "subtotal": 60.0001,
-            "tax": 5.455,
-            "total": 60.0001,
-            "payment": {
-              "cash": null,
-              "change": null,
-              "card": 60.0
-            }
-          }
-        },
-        {
-          "index": 1,
-          "image": "0001.jpg",
-          "latency_s": 11.276936916983686,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": true,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "J.STB PROMO",
-                "qty": null,
-                "unit_price": null,
-                "amount": 17500.0
-              },
-              {
-                "name": "Y.B.BAT",
-                "qty": null,
-                "unit_price": null,
-                "amount": 46000.0
-              },
-              {
-                "name": "Y. BASO PROM",
-                "qty": null,
-                "unit_price": null,
-                "amount": 27500.0
-              }
-            ],
-            "subtotal": null,
-            "tax": null,
-            "total": 91000.0,
-            "payment": {
-              "cash": 91000.0,
-              "change": null,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 2,
-          "image": "0002.jpg",
-          "latency_s": 21.199930500006303,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 0.5,
-            "item_field_acc": 0.6,
-            "total_ok": false,
-            "payment_ok": false,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "MISMINE MT [L]",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 24000.0
-              },
-              {
-                "name": "IICONUT JELLY (L]",
-                "qty": null,
-                "unit_price": null,
-                "amount": 4000.0
-              }
-            ],
-            "subtotal": 28000.0,
-            "tax": null,
-            "total": 13.0,
-            "payment": {
-              "cash": 100000.0,
-              "change": 99987.0,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 3,
-          "image": "0003.jpg",
-          "latency_s": 12.000194374937564,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": true,
-            "null_false_positives": 1
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "DONAT GULA",
-                "qty": 1.0,
-                "unit_price": 11000.0,
-                "amount": 11000.0
-              }
-            ],
-            "subtotal": 11000.0,
-            "tax": null,
-            "total": 11000.0,
-            "payment": {
-              "cash": 11000.1,
-              "change": 0.1000000000003638,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 4,
-          "image": "0004.jpg",
-          "latency_s": 12.951775792054832,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 0.5,
-            "item_field_acc": 0.5555555555555556,
-            "total_ok": true,
-            "payment_ok": false,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "ICE BLACKCOFFE",
-                "qty": null,
-                "unit_price": null,
-                "amount": 82000.0
-              },
-              {
-                "name": "AVUCADO COFFEE.",
-                "qty": null,
-                "unit_price": null,
-                "amount": 61000.0
-              },
-              {
-                "name": "CHIKEN KATSU FF",
-                "qty": 6.0,
-                "unit_price": null,
-                "amount": 51000.0
-              }
-            ],
-            "subtotal": 194000.0,
-            "tax": null,
-            "total": 174600.0,
-            "payment": {
-              "cash": 217400.0,
-              "change": 42800.0,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 5,
-          "image": "0005.jpg",
-          "latency_s": 12.316488707903773,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": true,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "TRAD KY TOAST CARTE",
-                "qty": null,
-                "unit_price": null,
-                "amount": 28.182
-              }
-            ],
-            "subtotal": 28.182,
-            "tax": 2.8180000000000014,
-            "total": 31.0,
-            "payment": {
-              "cash": 31.0,
-              "change": null,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 6,
-          "image": "0006.jpg",
-          "latency_s": 17.477259916020557,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 0.6666666666666666,
-            "item_recall": 0.6666666666666666,
-            "item_f1": 0.6666666666666666,
-            "scalar_acc": 1.0,
-            "item_field_acc": 0.8333333333333334,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "EGG TART",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 13000.0
-              },
-              {
-                "name": "SHOCO CUS'ARD PASTRY",
-                "qty": 2.0,
-                "unit_price": null,
-                "amount": 24300.0
-              },
-              {
-                "name": "REDBEAN BIKEAD",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 9000.0
-              }
-            ],
-            "subtotal": null,
-            "tax": null,
-            "total": 46000.0,
-            "payment": {
-              "cash": 50000.0,
-              "change": 4000.0,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 7,
-          "image": "0007.jpg",
-          "latency_s": 14.428250582888722,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 0.5,
-            "item_recall": 0.5,
-            "item_f1": 0.5,
-            "scalar_acc": 0.25,
-            "item_field_acc": 1.0,
-            "total_ok": false,
-            "payment_ok": false,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "Kupon 15",
-                "qty": null,
-                "unit_price": null,
-                "amount": 100000.0
-              },
-              {
-                "name": "400 CHICKEN BOX",
-                "qty": null,
-                "unit_price": null,
-                "amount": 979.0
-              }
-            ],
-            "subtotal": 100908.0,
-            "tax": null,
-            "total": null,
-            "payment": {
-              "cash": null,
-              "change": null,
-              "card": null
-            }
-          }
-        },
-        {
-          "index": 8,
-          "image": "0008.jpg",
-          "latency_s": 12.783950458047912,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": true,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "(REG] BLACK SAKURA",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 45455.0
-              },
-              {
-                "name": "COOKIE DOH SAUCES",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 0.0
-              },
-              {
-                "name": "NATA DE COCO",
-                "qty": 1.0,
-                "unit_price": null,
-                "amount": 0.0
-              }
-            ],
-            "subtotal": 45455.0,
-            "tax": 4545.0,
-            "total": 50000.0,
-            "payment": {
-              "cash": null,
-              "change": null,
-              "card": 50000.0
-            }
-          }
-        },
-        {
-          "index": 9,
-          "image": "0009.jpg",
-          "latency_s": 19.320368667016737,
-          "score": {
-            "json_ok": true,
-            "schema_ok": true,
-            "item_precision": 0.0,
-            "item_recall": 0.0,
-            "item_f1": 0.0,
-            "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
-            "total_ok": true,
-            "payment_ok": true,
-            "core_exact": false,
-            "null_false_positives": 0
-          },
-          "payload": {
-            "items": [
-              {
-                "name": "Bumbu Kaldu Ayam 1",
-                "qty": null,
-                "unit_price": null,
-                "amount": 38000.0
-              }
-            ],
-            "subtotal": 36000.0,
-            "tax": null,
-            "total": null,
-            "payment": {
-              "cash": 50000.0,
-              "change": 14000.0,
-              "card": null
-            }
-          }
-        }
-      ]
-    },
-    {
-      "profile": "ov-fp16",
-      "resize_policy": "fixed",
-      "status": "completed",
-      "metrics": {
-        "n": 10,
-        "json_valid_rate": 1.0,
-        "schema_rate": 1.0,
-        "item_f1": 0.6633333333333333,
-        "item_field_acc": 0.8905555555555555,
-        "scalar_acc": 0.85,
-        "core_exact_count": 5,
-        "core_exact_rate": 0.5,
-        "total_acc": 0.8,
-        "payment_acc": 0.9,
-        "latency_p50_s": 8.335,
-        "latency_p95_s": 12.976,
-        "latency_mean_s": 9.365,
-        "peak_rss_mb": 1880.9,
-        "model_size_mb": 516.5
-      },
-      "error": null,
-      "per_image": [
-        {
-          "index": 0,
-          "image": "0000.jpg",
-          "latency_s": 10.741340541047975,
+          "latency_s": 15.747222875012085,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1837,7 +1393,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 6.657583374995738,
+          "latency_s": 12.284956749994308,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1885,36 +1441,36 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 12.334107124945149,
+          "latency_s": 18.302656541927718,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 0.6666666666666666,
             "item_recall": 1.0,
             "item_f1": 0.8,
-            "scalar_acc": 0.5,
+            "scalar_acc": 0.25,
             "item_field_acc": 0.6,
             "total_ok": false,
-            "payment_ok": true,
+            "payment_ok": false,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "ASMINE MT (L)",
+                "name": "MISMINE MT (L)",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 24000.0
               },
               {
-                "name": "INICONUT JELLY (L )",
+                "name": "MICONUT JELLY (L]",
                 "qty": null,
                 "unit_price": null,
                 "amount": 4000.0
               },
               {
-                "name": "SUB TOIAI",
+                "name": "SUB TOIIA",
                 "qty": null,
                 "unit_price": null,
                 "amount": 28000.0
@@ -1922,10 +1478,10 @@
             ],
             "subtotal": null,
             "tax": null,
-            "total": 280000.0,
+            "total": 13.0,
             "payment": {
               "cash": 100000.0,
-              "change": 72000.0,
+              "change": 99987.0,
               "card": null
             }
           }
@@ -1933,7 +1489,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 6.934537332970649,
+          "latency_s": 12.892288000090048,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -1945,7 +1501,7 @@
             "total_ok": true,
             "payment_ok": true,
             "core_exact": true,
-            "null_false_positives": 0
+            "null_false_positives": 1
           },
           "payload": {
             "items": [
@@ -1960,8 +1516,8 @@
             "tax": null,
             "total": 11000.0,
             "payment": {
-              "cash": 11000.0,
-              "change": null,
+              "cash": 11000.1,
+              "change": 0.1000000000003638,
               "card": null
             }
           }
@@ -1969,37 +1525,37 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 12.976047375006601,
+          "latency_s": 20.242027124972083,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.3333333333333333,
-            "item_recall": 0.3333333333333333,
-            "item_f1": 0.3333333333333333,
-            "scalar_acc": 1.0,
-            "item_field_acc": 0.6666666666666666,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 0.5,
+            "item_field_acc": 0.5555555555555556,
             "total_ok": true,
-            "payment_ok": true,
+            "payment_ok": false,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "de le ICE BLACKCOFFE",
+                "name": "ICE BLACKCOFFE",
                 "qty": null,
                 "unit_price": null,
-                "amount": 137000.0
+                "amount": 82000.0
               },
               {
-                "name": "AVICADO COFFEE",
-                "qty": 1.0,
+                "name": "AVOCADO COFFEE.",
+                "qty": null,
                 "unit_price": null,
-                "amount": 6000.0
+                "amount": 61000.0
               },
               {
-                "name": "CHICKEN KATSU FF",
-                "qty": 1.0,
+                "name": "CHIREN KATSU FF",
+                "qty": 6.0,
                 "unit_price": null,
                 "amount": 51000.0
               }
@@ -2008,8 +1564,8 @@
             "tax": null,
             "total": 174600.0,
             "payment": {
-              "cash": 200000.0,
-              "change": 25400.0,
+              "cash": 217400.0,
+              "change": 42800.0,
               "card": null
             }
           }
@@ -2017,7 +1573,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 8.334772583912127,
+          "latency_s": 13.049396082991734,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2053,36 +1609,36 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 11.269240041961893,
+          "latency_s": 18.214845667011105,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
+            "item_precision": 0.6666666666666666,
+            "item_recall": 0.6666666666666666,
+            "item_f1": 0.6666666666666666,
             "scalar_acc": 1.0,
-            "item_field_acc": 0.8888888888888888,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": true,
+            "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "EGG TART",
+                "name": "=GG TART",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 13000.0
               },
               {
-                "name": "SHOCO CUS'ARD PASTRY",
+                "name": "3HOCO CUS'ARD PASTRY",
                 "qty": 2.0,
                 "unit_price": null,
-                "amount": 24000.0
+                "amount": 24300.0
               },
               {
-                "name": "REDBEAN BREAD",
+                "name": "REDBEAN BIKEAD",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 9000.0
@@ -2101,14 +1657,14 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 8.272613291977905,
+          "latency_s": 13.741775666945614,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.5,
+            "item_precision": 1.0,
             "item_recall": 0.5,
-            "item_f1": 0.5,
-            "scalar_acc": 0.0,
+            "item_f1": 0.6666666666666666,
+            "scalar_acc": 0.25,
             "item_field_acc": 1.0,
             "total_ok": false,
             "payment_ok": false,
@@ -2122,15 +1678,9 @@
                 "qty": null,
                 "unit_price": null,
                 "amount": 100000.0
-              },
-              {
-                "name": "ADO CHICKEN BOX",
-                "qty": null,
-                "unit_price": null,
-                "amount": 8909.0
               }
             ],
-            "subtotal": 108909.0,
+            "subtotal": 100903.0,
             "tax": null,
             "total": null,
             "payment": {
@@ -2143,7 +1693,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 7.573405541945249,
+          "latency_s": 13.906611458980478,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2191,18 +1741,18 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 8.55803700000979,
+          "latency_s": 14.984372916980647,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.0,
-            "item_recall": 0.0,
-            "item_f1": 0.0,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
             "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": false,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
@@ -2211,7 +1761,7 @@
                 "name": "Bumbu Kaldu Ayam 1",
                 "qty": null,
                 "unit_price": null,
-                "amount": 38000.0
+                "amount": 36000.0
               }
             ],
             "subtotal": 36000.0,
@@ -2228,23 +1778,23 @@
     },
     {
       "profile": "ov-fp16",
-      "resize_policy": "adaptive",
+      "resize_policy": "fixed",
       "status": "completed",
       "metrics": {
         "n": 10,
         "json_valid_rate": 1.0,
         "schema_rate": 1.0,
-        "item_f1": 0.7166666666666667,
-        "item_field_acc": 0.8988888888888888,
-        "scalar_acc": 0.825,
-        "core_exact_count": 4,
-        "core_exact_rate": 0.4,
+        "item_f1": 0.6633333333333333,
+        "item_field_acc": 0.8905555555555555,
+        "scalar_acc": 0.85,
+        "core_exact_count": 5,
+        "core_exact_rate": 0.5,
         "total_acc": 0.8,
-        "payment_acc": 0.7,
-        "latency_p50_s": 11.84,
-        "latency_p95_s": 20.496,
-        "latency_mean_s": 13.626,
-        "peak_rss_mb": 1911.3,
+        "payment_acc": 0.9,
+        "latency_p50_s": 9.683,
+        "latency_p95_s": 15.796,
+        "latency_mean_s": 10.701,
+        "peak_rss_mb": 1862.8,
         "model_size_mb": 516.5
       },
       "error": null,
@@ -2252,7 +1802,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 13.199924166081473,
+          "latency_s": 11.891599250026047,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2268,9 +1818,9 @@
           },
           "payload": {
             "items": [],
-            "subtotal": 60.0001,
+            "subtotal": 60.0,
             "tax": 5.455,
-            "total": 60.0001,
+            "total": 60.0,
             "payment": {
               "cash": null,
               "change": null,
@@ -2281,7 +1831,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 10.403288958012126,
+          "latency_s": 7.4205458329524845,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2329,41 +1879,47 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 20.49566983303521,
+          "latency_s": 12.766736250021495,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 1.0,
+            "item_precision": 0.6666666666666666,
             "item_recall": 1.0,
-            "item_f1": 1.0,
+            "item_f1": 0.8,
             "scalar_acc": 0.5,
             "item_field_acc": 0.6,
             "total_ok": false,
-            "payment_ok": false,
+            "payment_ok": true,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "MISMINE MT [L]",
+                "name": "ASMINE MT (L)",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 24000.0
               },
               {
-                "name": "IICONUT JELLY (L]",
+                "name": "INICONUT JELLY (L )",
                 "qty": null,
                 "unit_price": null,
                 "amount": 4000.0
+              },
+              {
+                "name": "SUB TOIAI",
+                "qty": null,
+                "unit_price": null,
+                "amount": 28000.0
               }
             ],
-            "subtotal": 28000.0,
+            "subtotal": null,
             "tax": null,
-            "total": 13.0,
+            "total": 280000.0,
             "payment": {
               "cash": 100000.0,
-              "change": 99987.0,
+              "change": 72000.0,
               "card": null
             }
           }
@@ -2371,7 +1927,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 10.8526894999668,
+          "latency_s": 7.367282790946774,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2379,16 +1935,16 @@
             "item_recall": 1.0,
             "item_f1": 1.0,
             "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
+            "item_field_acc": 0.75,
             "total_ok": true,
             "payment_ok": true,
             "core_exact": true,
-            "null_false_positives": 1
+            "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "DONAT GULA",
+                "name": "DONAT GULA DATURAL",
                 "qty": 1.0,
                 "unit_price": 11000.0,
                 "amount": 11000.0
@@ -2398,8 +1954,8 @@
             "tax": null,
             "total": 11000.0,
             "payment": {
-              "cash": 11000.1,
-              "change": 0.1000000000003638,
+              "cash": 11000.0,
+              "change": null,
               "card": null
             }
           }
@@ -2407,37 +1963,37 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 11.840190542046912,
+          "latency_s": 15.795857541961595,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 1.0,
-            "item_recall": 1.0,
-            "item_f1": 1.0,
-            "scalar_acc": 0.5,
-            "item_field_acc": 0.5555555555555556,
+            "item_precision": 0.3333333333333333,
+            "item_recall": 0.3333333333333333,
+            "item_f1": 0.3333333333333333,
+            "scalar_acc": 1.0,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
-            "payment_ok": false,
+            "payment_ok": true,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "ICE BLACKCOFFE",
+                "name": "de le ICE BLACKCOFFE",
                 "qty": null,
                 "unit_price": null,
-                "amount": 82000.0
+                "amount": 137000.0
               },
               {
-                "name": "AVUCADO COFFEE.",
-                "qty": null,
+                "name": "AVICADO COFFEE",
+                "qty": 1.0,
                 "unit_price": null,
-                "amount": 61000.0
+                "amount": 6000.0
               },
               {
-                "name": "CHIKEN KATSU FF",
-                "qty": 6.0,
+                "name": "CHICKEN KATSU FF",
+                "qty": 1.0,
                 "unit_price": null,
                 "amount": 51000.0
               }
@@ -2446,8 +2002,8 @@
             "tax": null,
             "total": 174600.0,
             "payment": {
-              "cash": 217400.0,
-              "change": 42800.0,
+              "cash": 200000.0,
+              "change": 25400.0,
               "card": null
             }
           }
@@ -2455,7 +2011,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 10.96232329099439,
+          "latency_s": 9.682783499942161,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2491,18 +2047,18 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 15.783996124984697,
+          "latency_s": 13.50891229195986,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.6666666666666666,
-            "item_recall": 0.6666666666666666,
-            "item_f1": 0.6666666666666666,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
             "scalar_acc": 1.0,
-            "item_field_acc": 0.8333333333333334,
+            "item_field_acc": 0.8888888888888888,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": false,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
@@ -2517,10 +2073,10 @@
                 "name": "SHOCO CUS'ARD PASTRY",
                 "qty": 2.0,
                 "unit_price": null,
-                "amount": 24300.0
+                "amount": 24000.0
               },
               {
-                "name": "REDBEAN BIKEAD",
+                "name": "REDBEAN BREAD",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 9000.0
@@ -2539,14 +2095,14 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 13.13225337502081,
+          "latency_s": 9.662858166964725,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 0.5,
             "item_recall": 0.5,
             "item_f1": 0.5,
-            "scalar_acc": 0.25,
+            "scalar_acc": 0.0,
             "item_field_acc": 1.0,
             "total_ok": false,
             "payment_ok": false,
@@ -2562,13 +2118,13 @@
                 "amount": 100000.0
               },
               {
-                "name": "400 CHICKEN BOX",
+                "name": "ADO CHICKEN BOX",
                 "qty": null,
                 "unit_price": null,
-                "amount": 979.0
+                "amount": 8909.0
               }
             ],
-            "subtotal": 100908.0,
+            "subtotal": 108909.0,
             "tax": null,
             "total": null,
             "payment": {
@@ -2581,7 +2137,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 11.488935917033814,
+          "latency_s": 8.764431457966566,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2598,7 +2154,7 @@
           "payload": {
             "items": [
               {
-                "name": "(REG] BLACK SAKURA",
+                "name": "(REG) BLACK SAKURA",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 45455.0
@@ -2629,7 +2185,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 18.097327416064218,
+          "latency_s": 10.147738875006326,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2650,6 +2206,444 @@
                 "qty": null,
                 "unit_price": null,
                 "amount": 38000.0
+              }
+            ],
+            "subtotal": 36000.0,
+            "tax": null,
+            "total": null,
+            "payment": {
+              "cash": 50000.0,
+              "change": 14000.0,
+              "card": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "ov-fp16",
+      "resize_policy": "adaptive",
+      "status": "completed",
+      "metrics": {
+        "n": 10,
+        "json_valid_rate": 1.0,
+        "schema_rate": 1.0,
+        "item_f1": 0.8133333333333332,
+        "item_field_acc": 0.8238888888888889,
+        "scalar_acc": 0.8,
+        "core_exact_count": 5,
+        "core_exact_rate": 0.5,
+        "total_acc": 0.8,
+        "payment_acc": 0.7,
+        "latency_p50_s": 12.657,
+        "latency_p95_s": 19.186,
+        "latency_mean_s": 14.328,
+        "peak_rss_mb": 1852.9,
+        "model_size_mb": 516.5
+      },
+      "error": null,
+      "per_image": [
+        {
+          "index": 0,
+          "image": "0000.jpg",
+          "latency_s": 15.059389375033788,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 0.0,
+            "item_recall": 0.0,
+            "item_f1": 0.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 1.0,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": false,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [],
+            "subtotal": 60.0,
+            "tax": 5.455,
+            "total": 60.0,
+            "payment": {
+              "cash": null,
+              "change": null,
+              "card": 60.0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "image": "0001.jpg",
+          "latency_s": 11.589698749943636,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 1.0,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": true,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "J.STB PROMO",
+                "qty": null,
+                "unit_price": null,
+                "amount": 17500.0
+              },
+              {
+                "name": "Y.B.BAT",
+                "qty": null,
+                "unit_price": null,
+                "amount": 46000.0
+              },
+              {
+                "name": "Y. BASO PROM",
+                "qty": null,
+                "unit_price": null,
+                "amount": 27500.0
+              }
+            ],
+            "subtotal": null,
+            "tax": null,
+            "total": 91000.0,
+            "payment": {
+              "cash": 91000.0,
+              "change": null,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 2,
+          "image": "0002.jpg",
+          "latency_s": 17.8209720000159,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 0.6666666666666666,
+            "item_recall": 1.0,
+            "item_f1": 0.8,
+            "scalar_acc": 0.25,
+            "item_field_acc": 0.6,
+            "total_ok": false,
+            "payment_ok": false,
+            "core_exact": false,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "MISMINE MT (L)",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 24000.0
+              },
+              {
+                "name": "MICONUT JELLY (L]",
+                "qty": null,
+                "unit_price": null,
+                "amount": 4000.0
+              },
+              {
+                "name": "SUB TOIIA",
+                "qty": null,
+                "unit_price": null,
+                "amount": 28000.0
+              }
+            ],
+            "subtotal": null,
+            "tax": null,
+            "total": 13.0,
+            "payment": {
+              "cash": 100000.0,
+              "change": 99987.0,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 3,
+          "image": "0003.jpg",
+          "latency_s": 12.657382457982749,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 0.75,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": true,
+            "null_false_positives": 1
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "DONAT GULA DATURAL",
+                "qty": 1.0,
+                "unit_price": 11000.0,
+                "amount": 11000.0
+              }
+            ],
+            "subtotal": 11000.0,
+            "tax": null,
+            "total": 11000.0,
+            "payment": {
+              "cash": 11000.1,
+              "change": 0.1000000000003638,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 4,
+          "image": "0004.jpg",
+          "latency_s": 19.186405000044033,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 0.5,
+            "item_field_acc": 0.5555555555555556,
+            "total_ok": true,
+            "payment_ok": false,
+            "core_exact": false,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "ICE BLACKCOFFE",
+                "qty": null,
+                "unit_price": null,
+                "amount": 82000.0
+              },
+              {
+                "name": "AVOCADO COFFEE.",
+                "qty": null,
+                "unit_price": null,
+                "amount": 61000.0
+              },
+              {
+                "name": "CHIREN KATSU FF",
+                "qty": 6.0,
+                "unit_price": null,
+                "amount": 51000.0
+              }
+            ],
+            "subtotal": 194000.0,
+            "tax": null,
+            "total": 174600.0,
+            "payment": {
+              "cash": 217400.0,
+              "change": 42800.0,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 5,
+          "image": "0005.jpg",
+          "latency_s": 12.327787957969122,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 1.0,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": true,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "TRAD KY TOAST CARTE",
+                "qty": null,
+                "unit_price": null,
+                "amount": 28.182
+              }
+            ],
+            "subtotal": 28.182,
+            "tax": 2.8180000000000014,
+            "total": 31.0,
+            "payment": {
+              "cash": 31.0,
+              "change": null,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 6,
+          "image": "0006.jpg",
+          "latency_s": 16.426638083998114,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 0.6666666666666666,
+            "item_recall": 0.6666666666666666,
+            "item_f1": 0.6666666666666666,
+            "scalar_acc": 1.0,
+            "item_field_acc": 0.6666666666666666,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": false,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "=GG TART",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 13000.0
+              },
+              {
+                "name": "3HOCO CUS'ARD PASTRY",
+                "qty": 2.0,
+                "unit_price": null,
+                "amount": 24300.0
+              },
+              {
+                "name": "REDBEAN BIKEAD",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 9000.0
+              }
+            ],
+            "subtotal": null,
+            "tax": null,
+            "total": 46000.0,
+            "payment": {
+              "cash": 50000.0,
+              "change": 4000.0,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 7,
+          "image": "0007.jpg",
+          "latency_s": 12.603606041055173,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 0.5,
+            "item_f1": 0.6666666666666666,
+            "scalar_acc": 0.25,
+            "item_field_acc": 1.0,
+            "total_ok": false,
+            "payment_ok": false,
+            "core_exact": false,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "Kupon 15",
+                "qty": null,
+                "unit_price": null,
+                "amount": 100000.0
+              }
+            ],
+            "subtotal": 100903.0,
+            "tax": null,
+            "total": null,
+            "payment": {
+              "cash": null,
+              "change": null,
+              "card": null
+            }
+          }
+        },
+        {
+          "index": 8,
+          "image": "0008.jpg",
+          "latency_s": 12.126174125005491,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 1.0,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": true,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "(REG) BLACK SAKURA",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 45455.0
+              },
+              {
+                "name": "COOKIE DOH SAUCES",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 0.0
+              },
+              {
+                "name": "NATA DE COCO",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 0.0
+              }
+            ],
+            "subtotal": 45455.0,
+            "tax": 4545.0,
+            "total": 50000.0,
+            "payment": {
+              "cash": null,
+              "change": null,
+              "card": 50000.0
+            }
+          }
+        },
+        {
+          "index": 9,
+          "image": "0009.jpg",
+          "latency_s": 13.47788308293093,
+          "score": {
+            "json_ok": true,
+            "schema_ok": true,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
+            "scalar_acc": 1.0,
+            "item_field_acc": 0.6666666666666666,
+            "total_ok": true,
+            "payment_ok": true,
+            "core_exact": true,
+            "null_false_positives": 0
+          },
+          "payload": {
+            "items": [
+              {
+                "name": "Bumbu Kaldu Ayam 1",
+                "qty": null,
+                "unit_price": null,
+                "amount": 36000.0
               }
             ],
             "subtotal": 36000.0,
@@ -2679,10 +2673,10 @@
         "core_exact_rate": 0.4,
         "total_acc": 0.8,
         "payment_acc": 0.9,
-        "latency_p50_s": 11.135,
-        "latency_p95_s": 16.734,
-        "latency_mean_s": 12.241,
-        "peak_rss_mb": 2125.3,
+        "latency_p50_s": 10.777,
+        "latency_p95_s": 17.539,
+        "latency_mean_s": 12.446,
+        "peak_rss_mb": 2016.3,
         "model_size_mb": 260.2
       },
       "error": null,
@@ -2690,7 +2684,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 13.63745449995622,
+          "latency_s": 14.625076625030488,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2719,7 +2713,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 9.572436999995261,
+          "latency_s": 10.030358041985892,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2767,7 +2761,7 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 15.443992583081126,
+          "latency_s": 15.814731207909063,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2815,7 +2809,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 9.826033457997255,
+          "latency_s": 9.525652624899521,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2851,7 +2845,7 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 16.734397707972676,
+          "latency_s": 17.539467333932407,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2893,7 +2887,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 10.679509583045729,
+          "latency_s": 10.111411333084106,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2929,7 +2923,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 13.737572791986167,
+          "latency_s": 14.355288457940333,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -2983,7 +2977,7 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 11.135448792017996,
+          "latency_s": 10.77727662504185,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3025,7 +3019,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 10.32554016704671,
+          "latency_s": 10.014219749951735,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3073,7 +3067,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 11.31435708294157,
+          "latency_s": 11.671159834018908,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3116,17 +3110,17 @@
         "n": 10,
         "json_valid_rate": 1.0,
         "schema_rate": 1.0,
-        "item_f1": 0.63,
-        "item_field_acc": 0.9127777777777778,
-        "scalar_acc": 0.7333333333333333,
-        "core_exact_count": 4,
-        "core_exact_rate": 0.4,
-        "total_acc": 0.8,
-        "payment_acc": 0.6,
-        "latency_p50_s": 13.966,
-        "latency_p95_s": 23.348,
-        "latency_mean_s": 16.006,
-        "peak_rss_mb": 1997.5,
+        "item_f1": 0.7666666666666667,
+        "item_field_acc": 0.8933333333333333,
+        "scalar_acc": 0.7583333333333333,
+        "core_exact_count": 5,
+        "core_exact_rate": 0.5,
+        "total_acc": 0.9,
+        "payment_acc": 0.7,
+        "latency_p50_s": 14.682,
+        "latency_p95_s": 22.048,
+        "latency_mean_s": 16.574,
+        "peak_rss_mb": 1961.0,
         "model_size_mb": 260.2
       },
       "error": null,
@@ -3134,7 +3128,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 15.58897187502589,
+          "latency_s": 18.25250637496356,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3163,7 +3157,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 12.860121084027924,
+          "latency_s": 13.439698917092755,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3211,47 +3205,41 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 23.3476461248938,
+          "latency_s": 19.581878750002943,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.6666666666666666,
+            "item_precision": 1.0,
             "item_recall": 1.0,
-            "item_f1": 0.8,
-            "scalar_acc": 0.25,
+            "item_f1": 1.0,
+            "scalar_acc": 0.75,
             "item_field_acc": 0.6,
-            "total_ok": false,
-            "payment_ok": false,
+            "total_ok": true,
+            "payment_ok": true,
             "core_exact": false,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "MISMINE MT (L)",
+                "name": "MSMINE MT (L)",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 24000.0
               },
               {
-                "name": "MICONUT JELLY (L )",
+                "name": "MICONUT JELLY (L]",
                 "qty": null,
                 "unit_price": null,
                 "amount": 4000.0
-              },
-              {
-                "name": "SUB TOIIA",
-                "qty": null,
-                "unit_price": null,
-                "amount": 28000.0
               }
             ],
             "subtotal": null,
             "tax": null,
-            "total": 13.0,
+            "total": 28000.0,
             "payment": {
               "cash": 100000.0,
-              "change": 99987.0,
+              "change": 72000.0,
               "card": null
             }
           }
@@ -3259,7 +3247,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 13.419436208088882,
+          "latency_s": 13.83932512497995,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3267,16 +3255,16 @@
             "item_recall": 1.0,
             "item_f1": 1.0,
             "scalar_acc": 1.0,
-            "item_field_acc": 0.75,
+            "item_field_acc": 1.0,
             "total_ok": true,
             "payment_ok": true,
             "core_exact": true,
-            "null_false_positives": 1
+            "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "DONAT GULA NAYURAL",
+                "name": "DONAT GULA",
                 "qty": 1.0,
                 "unit_price": 11000.0,
                 "amount": 11000.0
@@ -3286,8 +3274,8 @@
             "tax": null,
             "total": 11000.0,
             "payment": {
-              "cash": 11000.1,
-              "change": 0.1000000000003638,
+              "cash": 11000.0,
+              "change": null,
               "card": null
             }
           }
@@ -3295,7 +3283,7 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 13.965982416993938,
+          "latency_s": 22.048445665976033,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3312,16 +3300,10 @@
           "payload": {
             "items": [
               {
-                "name": "ice BLACKCOFFE",
+                "name": "le ICE BLACKCOFFE",
                 "qty": null,
                 "unit_price": null,
                 "amount": 92000.0
-              },
-              {
-                "name": "AVOCADO COFFEE.",
-                "qty": null,
-                "unit_price": null,
-                "amount": 102000.0
               }
             ],
             "subtotal": 194000.0,
@@ -3337,7 +3319,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 13.123934583971277,
+          "latency_s": 14.628901541931555,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3373,7 +3355,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 17.437145125004463,
+          "latency_s": 18.83388741593808,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3381,7 +3363,7 @@
             "item_recall": 1.0,
             "item_f1": 1.0,
             "scalar_acc": 0.3333333333333333,
-            "item_field_acc": 0.7777777777777778,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": false,
             "core_exact": false,
@@ -3390,7 +3372,7 @@
           "payload": {
             "items": [
               {
-                "name": "EGG TART",
+                "name": "=GG TART",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 13000.0
@@ -3421,14 +3403,14 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 15.42341462499462,
+          "latency_s": 14.59594237501733,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.5,
+            "item_precision": 1.0,
             "item_recall": 0.5,
-            "item_f1": 0.5,
-            "scalar_acc": 0.25,
+            "item_f1": 0.6666666666666666,
+            "scalar_acc": 0.0,
             "item_field_acc": 1.0,
             "total_ok": false,
             "payment_ok": false,
@@ -3442,17 +3424,11 @@
                 "qty": null,
                 "unit_price": null,
                 "amount": 100000.0
-              },
-              {
-                "name": "400 CHICKEN BOX",
-                "qty": null,
-                "unit_price": null,
-                "amount": 979.0
               }
             ],
-            "subtotal": 100907.0,
+            "subtotal": null,
             "tax": null,
-            "total": null,
+            "total": 108903.0,
             "payment": {
               "cash": null,
               "change": null,
@@ -3463,7 +3439,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 13.400423333980143,
+          "latency_s": 14.681608582963236,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3511,18 +3487,18 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 21.49354262498673,
+          "latency_s": 15.836751041933894,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.0,
-            "item_recall": 0.0,
-            "item_f1": 0.0,
+            "item_precision": 1.0,
+            "item_recall": 1.0,
+            "item_f1": 1.0,
             "scalar_acc": 1.0,
-            "item_field_acc": 1.0,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": false,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
@@ -3531,7 +3507,7 @@
                 "name": "Bumbu Kaldu Ayam 1",
                 "qty": null,
                 "unit_price": null,
-                "amount": 38000.0
+                "amount": 36000.0
               }
             ],
             "subtotal": 36000.0,
@@ -3561,10 +3537,10 @@
         "core_exact_rate": 0.4,
         "total_acc": 0.9,
         "payment_acc": 0.7,
-        "latency_p50_s": 10.821,
-        "latency_p95_s": 16.116,
-        "latency_mean_s": 11.82,
-        "peak_rss_mb": 2149.1,
+        "latency_p50_s": 11.513,
+        "latency_p95_s": 17.664,
+        "latency_mean_s": 12.801,
+        "peak_rss_mb": 2054.3,
         "model_size_mb": 193.9
       },
       "error": null,
@@ -3572,7 +3548,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 12.626477667014115,
+          "latency_s": 13.689865291002207,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3601,7 +3577,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 9.323296583956107,
+          "latency_s": 9.633885957999155,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3649,7 +3625,7 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 14.524006290943362,
+          "latency_s": 15.950393125065602,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3691,7 +3667,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 9.581423917086795,
+          "latency_s": 10.051308041089214,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3727,7 +3703,7 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 16.115505459019914,
+          "latency_s": 17.664008958963677,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3781,7 +3757,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 10.820607208064757,
+          "latency_s": 10.614617875078693,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3817,7 +3793,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 13.62815825000871,
+          "latency_s": 15.144921833998524,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3871,7 +3847,7 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 10.50781475007534,
+          "latency_s": 11.513498208019882,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3913,7 +3889,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 10.055527708958834,
+          "latency_s": 11.0985126249725,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -3961,7 +3937,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 11.019916957942769,
+          "latency_s": 12.653259084094316,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4004,17 +3980,17 @@
         "n": 10,
         "json_valid_rate": 1.0,
         "schema_rate": 1.0,
-        "item_f1": 0.79,
-        "item_field_acc": 0.7877777777777777,
+        "item_f1": 0.75,
+        "item_field_acc": 0.8933333333333333,
         "scalar_acc": 0.8083333333333333,
-        "core_exact_count": 5,
-        "core_exact_rate": 0.5,
+        "core_exact_count": 6,
+        "core_exact_rate": 0.6,
         "total_acc": 0.9,
         "payment_acc": 0.8,
-        "latency_p50_s": 15.556,
-        "latency_p95_s": 22.91,
-        "latency_mean_s": 16.451,
-        "peak_rss_mb": 2076.6,
+        "latency_p50_s": 15.121,
+        "latency_p95_s": 22.586,
+        "latency_mean_s": 17.221,
+        "peak_rss_mb": 1906.8,
         "model_size_mb": 193.9
       },
       "error": null,
@@ -4022,7 +3998,7 @@
         {
           "index": 0,
           "image": "0000.jpg",
-          "latency_s": 15.961000666953623,
+          "latency_s": 17.55065350001678,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4038,9 +4014,9 @@
           },
           "payload": {
             "items": [],
-            "subtotal": 60.0,
+            "subtotal": 60.0001,
             "tax": 5.455,
-            "total": 60.0,
+            "total": 60.0001,
             "payment": {
               "cash": null,
               "change": null,
@@ -4051,7 +4027,7 @@
         {
           "index": 1,
           "image": "0001.jpg",
-          "latency_s": 12.326452999957837,
+          "latency_s": 15.057533917017281,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4099,36 +4075,36 @@
         {
           "index": 2,
           "image": "0002.jpg",
-          "latency_s": 22.90979420801159,
+          "latency_s": 21.28500887507107,
           "score": {
             "json_ok": true,
             "schema_ok": true,
             "item_precision": 1.0,
             "item_recall": 1.0,
             "item_f1": 1.0,
-            "scalar_acc": 0.75,
+            "scalar_acc": 1.0,
             "item_field_acc": 0.6,
             "total_ok": true,
             "payment_ok": true,
-            "core_exact": false,
+            "core_exact": true,
             "null_false_positives": 0
           },
           "payload": {
             "items": [
               {
-                "name": "MISMINE MT (L)",
+                "name": "ASMINE MT (L)",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 24000.0
               },
               {
-                "name": "MICONUT JELLY (L]",
+                "name": "FOCONUT JELLY (L )",
                 "qty": null,
                 "unit_price": null,
                 "amount": 4000.0
               }
             ],
-            "subtotal": null,
+            "subtotal": 28000.0,
             "tax": null,
             "total": 28000.0,
             "payment": {
@@ -4141,7 +4117,7 @@
         {
           "index": 3,
           "image": "0003.jpg",
-          "latency_s": 13.041195624973625,
+          "latency_s": 14.640902457991615,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4153,7 +4129,7 @@
             "total_ok": true,
             "payment_ok": true,
             "core_exact": true,
-            "null_false_positives": 1
+            "null_false_positives": 0
           },
           "payload": {
             "items": [
@@ -4168,8 +4144,8 @@
             "tax": null,
             "total": 11000.0,
             "payment": {
-              "cash": 11000.1,
-              "change": 0.1000000000003638,
+              "cash": 11000.0,
+              "change": null,
               "card": null
             }
           }
@@ -4177,15 +4153,15 @@
         {
           "index": 4,
           "image": "0004.jpg",
-          "latency_s": 19.733186541940086,
+          "latency_s": 22.585947124985978,
           "score": {
             "json_ok": true,
             "schema_ok": true,
-            "item_precision": 0.5,
-            "item_recall": 0.3333333333333333,
-            "item_f1": 0.4,
-            "scalar_acc": 1.0,
-            "item_field_acc": 0.3333333333333333,
+            "item_precision": 0.0,
+            "item_recall": 0.0,
+            "item_f1": 0.0,
+            "scalar_acc": 0.75,
+            "item_field_acc": 1.0,
             "total_ok": true,
             "payment_ok": true,
             "core_exact": false,
@@ -4194,24 +4170,36 @@
           "payload": {
             "items": [
               {
-                "name": "ICE BLACKCOFFE",
+                "name": "le CE BLACKCOFFE",
                 "qty": null,
                 "unit_price": null,
-                "amount": 133000.0
+                "amount": 2.0
               },
               {
-                "name": "AUCADO COFFEE.",
+                "name": "AUGARD COFFE",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 6.0
+              },
+              {
+                "name": "CHICKEN RATSUFF",
+                "qty": 1.0,
+                "unit_price": null,
+                "amount": 31000.0
+              },
+              {
+                "name": "DISEDUNT UEGDNT",
                 "qty": null,
                 "unit_price": null,
-                "amount": 61000.0
+                "amount": 19400.0
               }
             ],
-            "subtotal": 194000.0,
+            "subtotal": null,
             "tax": null,
-            "total": 174600.0,
+            "total": 174500.0,
             "payment": {
               "cash": 200000.0,
-              "change": 25400.0,
+              "change": 25500.0,
               "card": null
             }
           }
@@ -4219,7 +4207,7 @@
         {
           "index": 5,
           "image": "0005.jpg",
-          "latency_s": 13.204067249898799,
+          "latency_s": 14.991496584028937,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4255,7 +4243,7 @@
         {
           "index": 6,
           "image": "0006.jpg",
-          "latency_s": 17.504103624960408,
+          "latency_s": 19.735414958908223,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4263,7 +4251,7 @@
             "item_recall": 1.0,
             "item_f1": 1.0,
             "scalar_acc": 0.3333333333333333,
-            "item_field_acc": 0.7777777777777778,
+            "item_field_acc": 0.6666666666666666,
             "total_ok": true,
             "payment_ok": false,
             "core_exact": false,
@@ -4272,7 +4260,7 @@
           "payload": {
             "items": [
               {
-                "name": "EGG TART",
+                "name": "=GG TART",
                 "qty": 1.0,
                 "unit_price": null,
                 "amount": 13000.0
@@ -4303,7 +4291,7 @@
         {
           "index": 7,
           "image": "0007.jpg",
-          "latency_s": 15.555531249963678,
+          "latency_s": 15.120526875020005,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4311,7 +4299,7 @@
             "item_recall": 0.5,
             "item_f1": 0.5,
             "scalar_acc": 0.0,
-            "item_field_acc": 0.5,
+            "item_field_acc": 1.0,
             "total_ok": false,
             "payment_ok": false,
             "core_exact": false,
@@ -4320,19 +4308,19 @@
           "payload": {
             "items": [
               {
-                "name": "Kucor 15",
+                "name": "Kupon 15",
                 "qty": null,
                 "unit_price": null,
                 "amount": 100000.0
               },
               {
-                "name": "ADO CHICKEN BOX",
+                "name": "400 CHICKEN BOX",
                 "qty": null,
                 "unit_price": null,
-                "amount": 9109.0
+                "amount": 8209.0
               }
             ],
-            "subtotal": 108907.0,
+            "subtotal": 108209.0,
             "tax": null,
             "total": null,
             "payment": {
@@ -4345,7 +4333,7 @@
         {
           "index": 8,
           "image": "0008.jpg",
-          "latency_s": 13.665374999982305,
+          "latency_s": 15.111593083012849,
           "score": {
             "json_ok": true,
             "schema_ok": true,
@@ -4393,7 +4381,7 @@
         {
           "index": 9,
           "image": "0009.jpg",
-          "latency_s": 20.61014616698958,
+          "latency_s": 16.133020291104913,
           "score": {
             "json_ok": true,
             "schema_ok": true,
